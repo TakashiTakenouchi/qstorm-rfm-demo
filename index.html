@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Storm / CauSync — Online Retail RFM デモ</title>
+<style>
+ :root{--g:#2ca02c;--ink:#1c2530;--mut:#7a858f;--line:#e3e8ee;--bg:#f5f8fb}
+ *{box-sizing:border-box}
+ body{font-family:'Segoe UI','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+ header{background:linear-gradient(135deg,#0f2a1e,#16432e);color:#fff;padding:30px 28px 24px}
+ header h1{margin:0;font-size:23px;letter-spacing:.02em}
+ header p{margin:8px 0 0;color:#bfe3cd;font-size:13px}
+ .facts{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+ .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px}
+ .fact b{display:block;font-size:19px}
+ .fact span{font-size:11px;color:#a9d6bb}
+ main{max-width:1180px;margin:26px auto;padding:0 22px}
+ .lead{color:var(--mut);font-size:13px;margin:0 0 20px;line-height:1.7}
+ .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+ .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(20,40,30,.05);display:flex;flex-direction:column}
+ .card .thumb{height:200px;background:#0d1f17;display:flex;align-items:center;justify-content:center;overflow:hidden}
+ .card .thumb img{width:100%;height:100%;object-fit:contain;background:#0d1f17}
+ .card .body{padding:15px 17px 17px;flex:1;display:flex;flex-direction:column}
+ .axis{display:inline-block;font-size:10.5px;color:#fff;background:var(--g);border-radius:11px;padding:2px 11px;margin-bottom:8px;letter-spacing:.04em}
+ .card h2{margin:0 0 6px;font-size:15.5px}
+ .card p{margin:0 0 14px;color:var(--mut);font-size:12.5px;line-height:1.65;flex:1}
+ .open{align-self:flex-start;text-decoration:none;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;transition:.15s}
+ .open:hover{background:var(--g)}
+ .open.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+ .open.ghost:hover{border-color:var(--g);color:var(--g)}
+ .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+ footer{max-width:1180px;margin:8px auto 40px;padding:0 22px;color:var(--mut);font-size:11.5px;line-height:1.7}
+ code{background:#eef2f6;padding:1px 6px;border-radius:5px;font-size:11.5px}
+ @media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Q-Storm / CauSync — Online Retail RFM 見える化デモ</h1>
+  <p>第1幕：データ基盤と顧客セグメントの見える化（EDA → RFM → 3セグメント K-Means）</p>
+  <div class="facts">
+    <div class="fact"><b>4,338</b><span>有効顧客数</span></div>
+    <div class="fact"><b>0.4157</b><span>silhouette スコア</span></div>
+    <div class="fact"><b>3</b><span>セグメント（低 / 中 / 高ロイヤルティ）</span></div>
+    <div class="fact"><b>541,909</b><span>取引明細（生データ行）</span></div>
+  </div>
+</header>
+
+<main>
+  <p class="lead">
+    実データ <b>Online Retail</b>（UCI）を CauSync エンジンで処理した結果です。比較 → 構成 → 変化の流れで顧客セグメントを見える化します。
+    各カードの「開く」を押すと、対話的なグラフ（ズーム / ホバー / 選択）が新規タブで開きます。
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="thumb"><img src="rfm_concept_image.png" alt="RFM 3D 概念図"></div>
+      <div class="body">
+        <span class="axis">導入 — コンセプト</span>
+        <h2>RFM 3D 概念ビュー</h2>
+        <p>Recency × Frequency × Monetary の3軸で顧客をプロット。3つのロイヤルティ層がどう分かれるかを直感的に提示します。静止画と回転アニメの2種。</p>
+        <div class="btnrow">
+          <a class="open" href="rfm_concept_spin.gif" target="_blank" rel="noopener">回転アニメを開く</a>
+          <a class="open ghost" href="rfm_concept_image.png" target="_blank" rel="noopener">静止画を開く</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="rfm_concept_spin.gif" alt="RFM 3D 回転アニメ"></div>
+      <div class="body">
+        <span class="axis">比較 → 構成 → 変化 ＋ 絶対KPI</span>
+        <h2>RFM 4観点ビュー</h2>
+        <p>① 相対バー（比較）② レーダー（構成）③ KPI達成率（絶対比較）④ 期間比較：前年同月 / 前月 / 直近月（変化）。3セグ K-Means 上に Plotly で再生成。</p>
+        <div class="btnrow">
+          <a class="open" href="rfm_views_display.html" target="_blank" rel="noopener">4観点ビューを開く</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column:1 / -1">
+      <div class="body">
+        <span class="axis">探索 — 連動散布図</span>
+        <h2>RFM 連動散布図（R×F / R×M / F×M）</h2>
+        <p>3枚の散布図が連動。範囲を選択すると、選択顧客の <b>平均・分散・相関</b> がリアルタイムに更新されます。セグメントの重なりと外れ値を対話的に探索できます（正典 3-2）。</p>
+        <div class="btnrow">
+          <a class="open" href="rfm_browser_display.html" target="_blank" rel="noopener">連動散布図を開く</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <b>起動方法</b>：本ファイルをブラウザで直接開けます。連動散布図が重い場合は、<code>rfm_demo/</code> で
+  <code>python -m http.server 8800</code> を実行し <code>http://localhost:8800/</code> を開いてください。<br>
+  データ：UCI Online Retail。エンジン：CauSync（segmentation_service / rfm_views_service・3セグ K-Means・seaborn不使用・新規依存ゼロ）。
+  第2幕（離反予測ベイズ）・第3幕（軽量最適化）は実装継続中。
+</footer>
+</body>
+</html>

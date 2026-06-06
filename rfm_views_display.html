@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>RFM 4観点ビュー — Online Retail</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ body{font-family:'Segoe UI','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;margin:0;padding:18px;background:#f7f9fb;color:#222}
+ h1{font-size:18px;margin:0 0 4px}
+ .sub{color:#888;font-size:12px;margin:0 0 16px}
+ .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1280px}
+ .card{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+ .axis{display:inline-block;font-size:11px;color:#fff;background:#2ca02c;border-radius:10px;padding:1px 9px;margin:0 0 4px}
+ .plot{width:100%;height:360px}
+ .note{color:#8a939b;font-size:11px;margin:6px 2px 0;line-height:1.5}
+ @media(max-width:960px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<h1>Online Retail — RFM 4観点ビュー（3セグ K-Means / n=4,338 顧客 / silhouette=0.4156）</h1>
+<p class="sub">TASK_20260605-3 / 比較→構成→変化 ＋ 絶対KPI。seaborn不使用・新規依存ゼロ・3セグK-Means（参照 seaborn PNG＝DP-GMM11セグを本ビューで代替）。</p>
+<div class="grid" id="grid"></div>
+<script>
+const FIGS = [{"id": "relativeBar", "axis": "比較", "title": "比較 — RFMセグメント相対比較（0-1・高いほど良い）", "data": [{"type": "bar", "name": "Recency: 最近購入", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.0, 0.890054562260353, 1.0], "marker": {"color": "#1f77b4"}}, {"type": "bar", "name": "Frequency: 購入頻度", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.0, 0.07772455627713142, 1.0], "marker": {"color": "#2ca02c"}}, {"type": "bar", "name": "Monetary: 購入金額", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.0, 0.165626022084728, 1.0], "marker": {"color": "#ff7f0e"}}], "layout": {"barmode": "group", "xaxis": {"title": "セグメント"}, "yaxis": {"title": "相対スコア 0-1", "range": [0, 1]}, "template": "plotly_white"}, "notes": ["Recencyは日数が小さいほど良いため反転。Monetaryは偏りが大きいためlog変換後にスコア化。"]}, {"id": "radar", "axis": "構成", "title": "構成 — RFMバランス比較", "data": [{"type": "scatterpolar", "name": "低ロイヤルティ層", "r": [0.0, 0.0, 0.0, 0.0], "theta": ["Recency 直近購入", "Frequency 購入頻度", "Monetary 購入金額", "Recency 直近購入"], "fill": "toself", "line": {"color": "#9aa7b0"}}, {"type": "scatterpolar", "name": "中ロイヤルティ層", "r": [0.890054562260353, 0.07772455627713142, 0.165626022084728, 0.890054562260353], "theta": ["Recency 直近購入", "Frequency 購入頻度", "Monetary 購入金額", "Recency 直近購入"], "fill": "toself", "line": {"color": "#2ca02c"}}, {"type": "scatterpolar", "name": "高ロイヤルティ層", "r": [1.0, 1.0, 1.0, 1.0], "theta": ["Recency 直近購入", "Frequency 購入頻度", "Monetary 購入金額", "Recency 直近購入"], "fill": "toself", "line": {"color": "#d62728"}}], "layout": {"polar": {"radialaxis": {"visible": true, "range": [0, 1]}}, "template": "plotly_white"}, "notes": ["優良・休眠・離反セグメントを同じ尺度で比較。形の大きさと偏りがセグメント特徴を表す。"]}, {"id": "kpiAttainment", "axis": "比較（絶対）", "title": "比較（絶対） — KPI達成率（固定事業基準）", "data": [{"type": "bar", "name": "Recency≤30日", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.0, 0.3649312377210216, 0.6840513983371126], "marker": {"color": "#1f77b4"}}, {"type": "bar", "name": "Frequency≥5回", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.010214504596527068, 0.014734774066797643, 0.8117913832199547], "marker": {"color": "#2ca02c"}}, {"type": "bar", "name": "Monetary≥5,000", "x": ["低ロイヤルティ層", "中ロイヤルティ層", "高ロイヤルティ層"], "y": [0.0, 0.0004911591355599214, 0.20710506424792138], "marker": {"color": "#ff7f0e"}}], "layout": {"barmode": "group", "xaxis": {"title": "セグメント"}, "yaxis": {"title": "達成率（該当顧客の割合）", "range": [0, 1]}, "template": "plotly_white"}, "notes": ["相対順位ではなく、事業上の固定基準でセグメントを評価。1.00に近いほど基準達成。"]}, {"id": "periodComparison", "axis": "変化", "title": "変化 — 期間比較: セグメント別売上", "data": [{"type": "bar", "name": "低ロイヤルティ層", "x": ["前年同月\n2010-12", "前月\n2011-11", "直近月\n2011-12"], "y": [66046.17000000001, 0.0, 0.0], "marker": {"color": "#9aa7b0"}}, {"type": "bar", "name": "中ロイヤルティ層", "x": ["前年同月\n2010-12", "前月\n2011-11", "直近月\n2011-12"], "y": [40249.42, 261025.77000000002, 51464.53999999999], "marker": {"color": "#2ca02c"}}, {"type": "bar", "name": "高ロイヤルティ層", "x": ["前年同月\n2010-12", "前月\n2011-11", "直近月\n2011-12"], "y": [466418.3, 900791.61, 466728.25], "marker": {"color": "#d62728"}}], "layout": {"barmode": "group", "xaxis": {"title": "期間", "type": "category"}, "yaxis": {"title": "売上合計"}, "template": "plotly_white"}, "notes": ["InvoiceDateで月を区切り、3セグメントの売上を比較。直近月=2011-12 はデータ期間途中の可能性。"]}];
+const grid = document.getElementById('grid');
+FIGS.forEach(function(f){
+  const card = document.createElement('div'); card.className='card';
+  const axis = document.createElement('span'); axis.className='axis'; axis.textContent=f.axis; card.appendChild(axis);
+  const div = document.createElement('div'); div.className='plot'; div.id='plot_'+f.id; card.appendChild(div);
+  if(f.notes && f.notes.length){ const p=document.createElement('p'); p.className='note'; p.textContent='※ '+f.notes.join('  /  '); card.appendChild(p); }
+  grid.appendChild(card);
+  const layout = Object.assign({title:f.title, margin:{t:40,r:12,b:44,l:52}}, f.layout);
+  Plotly.newPlot(div, f.data, layout, {responsive:true, displayModeBar:false});
+});
+</script>
+</body></html>
